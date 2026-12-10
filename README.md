@@ -1,4 +1,4 @@
-Annual FHFA estimates of land underneath single-family homes in 584 US Core Based Statistical Areas (CBSAs), 2012–2022, with a national series for context. CBSAs include metropolitan and micropolitan areas. This is a residential land dataset, with incomplete geographic coverage; it does not measure all urban land or vacant land transactions.
+Annual FHFA estimates of land underneath single-family homes for 561 US metropolitan and micropolitan areas plus 23 state-level groups labelled “Non-CBSA”, 2012–2022, with a national series for context. The source worksheet therefore contains 584 geographic groups, not 584 CBSAs. This is a residential land dataset, with incomplete geographic coverage; it does not measure all urban land or vacant land transactions.
 
 This product uses FHFA data but is neither endorsed nor certified by FHFA.
 
@@ -16,7 +16,7 @@ In the covered national sample, the estimated value of a standardized quarter-ac
 - `property_value_standardized_usd`: average property value standardized to a 2,000-square-foot house, effective age 15 years, on a quarter-acre lot, in nominal US dollars.
 - `property_value_as_is_usd`: average property value at actual property characteristics, in nominal US dollars.
 
-Missing source cells remain empty CSV cells. CBSA codes are identifiers, not measurements. Each represented geography has all 11 years; missing geographies are not filled. The chart compares three selected CBSAs and is illustrative, not a ranking.
+Missing source cells remain empty CSV cells. The source code column includes both CBSA identifiers and numeric state codes for the 23 Non-CBSA groups. Codes are padded to five characters in the CSV; `00001`, for example, identifies the source’s Non-CBSA Alabama group, not a CBSA. These groups do not imply complete coverage of every non-CBSA county. Each represented geography has all 11 years; missing geographies are not filled. The chart compares three selected CBSAs and is illustrative, not a ranking.
 
 ## Source and licence
 
