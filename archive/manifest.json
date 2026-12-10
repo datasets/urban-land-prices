@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "archive/land-prices_2024_20_june.xlsx",
+      "url": "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx",
+      "retrieved": "2026-12-10",
+      "bytes": 17160123,
+      "sha256": "3db67f331d609117ef52adab6068f18eb1184f821ed750af2517d03f047b618b"
+    },
+    {
+      "path": "archive/source-page.html",
+      "url": "https://www.fhfa.gov/research/papers/wp1901",
+      "retrieved": "2026-12-10",
+      "bytes": 79618,
+      "sha256": "d447a6efb5f6c4238cc1f3eb97eded88e6a95a0fb4130ec522e44a4332920b9d"
+    },
+    {
+      "path": "archive/faqs-land-10-28-20.pdf",
+      "url": "https://www.fhfa.gov/document/faqs-land-10-28-20.pdf",
+      "retrieved": "2026-12-10",
+      "bytes": 201314,
+      "sha256": "21d2b7cd44332ab7453f2f4d1c2c746e426b897eb8d2c382981aac30074bb0ea"
+    },
+    {
+      "path": "archive/fhfa-website-privacy-policy.html",
+      "url": "https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy",
+      "retrieved": "2026-12-10",
+      "bytes": 99730,
+      "sha256": "a9cb3a4d97d1e36da440f6b3015ad010ca918e9d12d3121b24322cecd8bee16c"
+    }
+  ]
+}

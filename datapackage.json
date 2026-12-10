@@ -1,0 +1,233 @@
+{
+  "name": "urban-land-prices",
+  "title": "US residential land prices by CBSA, 2012\u20132022",
+  "description": "FHFA experimental annual estimates of single-family residential land values for 584 metropolitan and micropolitan areas, with national context. Standardized quarter-acre values, as-is values per acre, land shares and property values, 2012\u20132022.",
+  "status": "structured",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "FHFA public-domain information policy, subject to third-party exceptions",
+      "path": "https://www.fhfa.gov/about/fhfa-policies/website-privacy-policy"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FHFA Working Paper 19-01 data, version 4.0 (June 2024), Davis, Larson, Oliner and Shui",
+      "path": "https://www.fhfa.gov/research/papers/wp1901"
+    },
+    {
+      "title": "FHFA source workbook, version 4.0",
+      "path": "https://www.fhfa.gov/document/land-prices_2024_20_june.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "cbsa-land-prices": {
+          "minRows": 6424,
+          "key": [
+            "cbsa_code",
+            "year"
+          ]
+        },
+        "national-land-prices": {
+          "minRows": 11,
+          "key": [
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "cbsa-land-prices",
+      "title": "CBSA single-family residential land prices",
+      "path": "data/cbsa-land-prices.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "cbsa_title",
+            "type": "string",
+            "description": "Source CBSA title; includes metropolitan and micropolitan areas, March 2020 boundaries."
+          },
+          {
+            "name": "cbsa_code",
+            "type": "string",
+            "description": "Five-character CBSA code; retain as text."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "constraints": {
+              "required": true
+            },
+            "description": "Calendar year; annual values are nominal, not inflation adjusted."
+          },
+          {
+            "name": "land_value_standardized_quarter_acre_usd",
+            "type": "number",
+            "description": "Average nominal USD value of a quarter-acre single-family residential lot, adjusted for lot size."
+          },
+          {
+            "name": "land_value_as_is_usd_per_acre",
+            "type": "number",
+            "description": "Average nominal USD per acre for land at actual lot characteristics; not the standardized value multiplied by four."
+          },
+          {
+            "name": "land_share",
+            "type": "number",
+            "description": "Aggregate as-is land value divided by aggregate as-is property value; fraction, not percent."
+          },
+          {
+            "name": "property_value_standardized_usd",
+            "type": "number",
+            "description": "Average nominal USD value of property standardized to a 2000-square-foot house, effective age 15, on a quarter-acre lot."
+          },
+          {
+            "name": "property_value_as_is_usd",
+            "type": "number",
+            "description": "Average nominal USD property value at actual property characteristics."
+          }
+        ],
+        "primaryKey": [
+          "cbsa_code",
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "national-land-prices",
+      "title": "National single-family residential land prices",
+      "path": "data/national-land-prices.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "constraints": {
+              "required": true
+            },
+            "description": "Calendar year; annual values are nominal, not inflation adjusted."
+          },
+          {
+            "name": "land_value_standardized_quarter_acre_usd",
+            "type": "number",
+            "description": "Average nominal USD value of a quarter-acre single-family residential lot, adjusted for lot size."
+          },
+          {
+            "name": "land_value_as_is_usd_per_acre",
+            "type": "number",
+            "description": "Average nominal USD per acre for land at actual lot characteristics; not the standardized value multiplied by four."
+          },
+          {
+            "name": "land_share",
+            "type": "number",
+            "description": "Aggregate as-is land value divided by aggregate as-is property value; fraction, not percent."
+          },
+          {
+            "name": "property_value_standardized_usd",
+            "type": "number",
+            "description": "Average nominal USD value of property standardized to a 2000-square-foot house, effective age 15, on a quarter-acre lot."
+          },
+          {
+            "name": "property_value_as_is_usd",
+            "type": "number",
+            "description": "Average nominal USD property value at actual property characteristics."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "selected-cbsa-standardized-land",
+      "title": "Standardized quarter-acre residential land value in three CBSAs",
+      "specType": "vega-lite",
+      "resources": [
+        "cbsa-land-prices"
+      ],
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "data": {
+          "url": "data/cbsa-land-prices.csv",
+          "format": {
+            "type": "csv"
+          }
+        },
+        "transform": [
+          {
+            "filter": "indexof(['35620','41860','47900'], toString(datum.cbsa_code)) >= 0"
+          },
+          {
+            "calculate": "datum.land_value_standardized_quarter_acre_usd === '' || datum.land_value_standardized_quarter_acre_usd == null ? null : toNumber(datum.land_value_standardized_quarter_acre_usd)",
+            "as": "value_usd"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "year_number"
+          },
+          {
+            "filter": "isValid(datum.value_usd)"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "point": true
+        },
+        "encoding": {
+          "x": {
+            "field": "year_number",
+            "type": "quantitative",
+            "title": "Year",
+            "axis": {
+              "format": "d",
+              "tickMinStep": 1
+            }
+          },
+          "y": {
+            "field": "value_usd",
+            "type": "quantitative",
+            "title": "Nominal USD per standardized quarter-acre lot"
+          },
+          "color": {
+            "field": "cbsa_title",
+            "type": "nominal",
+            "title": "CBSA"
+          },
+          "tooltip": [
+            {
+              "field": "cbsa_title",
+              "type": "nominal"
+            },
+            {
+              "field": "year_number",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "value_usd",
+              "type": "quantitative",
+              "format": ",.0f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "urban-land-prices-build",
+  "private": true,
+  "type": "module",
+  "description": "Build-only tooling for the frozen FHFA residential land price dataset; not published.",
+  "scripts": {"build":"node build.ts","validate":"node scripts/validate-datapackage.mjs ."},
+  "dependencies": {"exceljs":"4.4.0","@mdx-js/mdx":"3.1.1","remark-gfm":"4.0.1","remark-math":"6.0.0"}
+}
