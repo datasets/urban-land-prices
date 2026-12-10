@@ -4,7 +4,7 @@ This product uses FHFA data but is neither endorsed nor certified by FHFA.
 
 ## What stands out
 
-In the covered national sample, the estimated value of a standardized quarter-acre residential lot rose from about $99,000 in 2012 to $216,000 in 2022—more than doubling in nominal dollars. The exact source values are $99,000 and $215,700; no inflation adjustment is applied. These are sample-based estimates, not a census of every US property.
+In the covered national sample, the estimated value of a standardized quarter-acre residential lot rose from about $99,000 in 2012 to $216,000 in 2022—more than doubling in nominal dollars. No inflation adjustment is applied; exact values are in the data. These are sample-based estimates, not a census of every US property.
 
 ## Data and units
 
