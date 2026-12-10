@@ -1,7 +1,7 @@
 {
   "name": "urban-land-prices",
   "title": "US residential land prices, 2012\u20132022",
-  "description": "FHFA experimental annual estimates of single-family residential land values for 561 metropolitan and micropolitan areas plus 23 state-level Non-CBSA groups, with national context. Distinct standardized quarter-acre and as-is per-acre measures, 2012\u20132022.",
+  "description": "FHFA estimates of the value of land under single-family homes for 561 US metro and micro areas, 23 state non-metro groups and the nation, 2012\u20132022.",
   "status": "structured",
   "licenses": [
     {

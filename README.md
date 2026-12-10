@@ -1,4 +1,4 @@
-Annual FHFA estimates of land underneath single-family homes for 561 US metropolitan and micropolitan areas plus 23 state-level groups labelled “Non-CBSA”, 2012–2022, with a national series for context. The source worksheet therefore contains 584 geographic groups, not 584 CBSAs. This is a residential land dataset, with incomplete geographic coverage; it does not measure all urban land or vacant land transactions.
+Annual FHFA estimates of land underneath single-family homes for 561 US metropolitan and micropolitan areas plus 23 state-level groups labelled “Non-CBSA”, 2012–2022, with a national series for context. This is a residential land dataset, with incomplete geographic coverage; it does not measure all urban land or vacant land transactions.
 
 This product uses FHFA data but is neither endorsed nor certified by FHFA.
 
