@@ -1,7 +1,7 @@
 {
   "name": "urban-land-prices",
-  "title": "US residential land prices, 2012\u20132022",
-  "description": "FHFA estimates of the value of land under single-family homes for 561 US metro and micro areas, 23 state non-metro groups and the nation, 2012\u20132022.",
+  "title": "US residential land prices, 2012–2022",
+  "description": "FHFA estimates of the value of land under single-family homes for 561 US metro and micro areas, 23 state non-metro groups and the nation, 2012–2022.",
   "status": "structured",
   "licenses": [
     {
@@ -157,7 +157,7 @@
   "views": [
     {
       "name": "selected-cbsa-standardized-land",
-      "title": "Standardized quarter-acre residential land value in three CBSAs",
+      "title": "Land under a typical home: San Francisco, New York and Washington, 2012–2022",
       "specType": "vega-lite",
       "resources": [
         "cbsa-land-prices"
@@ -184,6 +184,10 @@
           },
           {
             "filter": "isValid(datum.value_usd)"
+          },
+          {
+            "calculate": "split(datum.cbsa_title,'-')[0]",
+            "as": "metro"
           }
         ],
         "mark": {
@@ -194,21 +198,27 @@
           "x": {
             "field": "year_number",
             "type": "quantitative",
-            "title": "Year",
+            "title": null,
             "axis": {
               "format": "d",
-              "tickMinStep": 1
+              "tickCount": 6
             }
           },
           "y": {
             "field": "value_usd",
             "type": "quantitative",
-            "title": "Nominal USD per standardized quarter-acre lot"
+            "title": "US dollars per quarter-acre lot (not inflation-adjusted)",
+            "axis": {
+              "format": "$~s"
+            }
           },
           "color": {
-            "field": "cbsa_title",
+            "field": "metro",
             "type": "nominal",
-            "title": "CBSA"
+            "title": null,
+            "legend": {
+              "orient": "top-left"
+            }
           },
           "tooltip": [
             {
@@ -226,6 +236,21 @@
               "format": ",.0f"
             }
           ]
+        },
+        "width": "container",
+        "height": 320,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5",
+            "domainColor": "#999999"
+          }
         }
       }
     }
