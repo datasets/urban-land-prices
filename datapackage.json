@@ -1,7 +1,7 @@
 {
   "name": "urban-land-prices",
   "title": "US residential land prices, 2012–2022",
-  "description": "FHFA estimates of the value of land under single-family homes for 561 US metro and micro areas, 23 state non-metro groups and the nation, 2012–2022.",
+  "description": "A standardized quarter-acre residential lot was worth about $1.5 million in San Jose in 2022, against about $216,000 across the US; land under single-family homes more than doubled nationally from 2012 to 2022. FHFA estimates for 561 US metro and micro areas, 23 state non-metro groups and the nation.",
   "status": "structured",
   "licenses": [
     {
@@ -156,8 +156,8 @@
   ],
   "views": [
     {
-      "name": "selected-cbsa-standardized-land",
-      "title": "Land under a typical home: San Francisco, New York and Washington, 2012–2022",
+      "name": "most-expensive-land",
+      "title": "A quarter-acre lot under a house was worth $1.5 million in San Jose in 2022; the US average was $216,000",
       "specType": "vega-lite",
       "resources": [
         "cbsa-land-prices"
@@ -172,86 +172,120 @@
         },
         "transform": [
           {
-            "filter": "indexof(['35620','41860','47900'], toString(datum.cbsa_code)) >= 0"
+            "filter": "toNumber(datum.year) === 2022 && indexof(datum.cbsa_title, 'Non-CBSA') < 0"
           },
           {
-            "calculate": "datum.land_value_standardized_quarter_acre_usd === '' || datum.land_value_standardized_quarter_acre_usd == null ? null : toNumber(datum.land_value_standardized_quarter_acre_usd)",
-            "as": "value_usd"
+            "calculate": "toNumber(datum.land_value_standardized_quarter_acre_usd)",
+            "as": "land_value"
           },
           {
-            "calculate": "toNumber(datum.year)",
-            "as": "year_number"
+            "filter": "isValid(datum.land_value) && datum.land_value > 0"
           },
           {
-            "filter": "isValid(datum.value_usd)"
+            "window": [
+              {
+                "op": "rank",
+                "as": "rnk"
+              }
+            ],
+            "sort": [
+              {
+                "field": "land_value",
+                "order": "descending"
+              }
+            ]
           },
           {
-            "calculate": "split(datum.cbsa_title,'-')[0]",
+            "filter": "datum.rnk <= 10"
+          },
+          {
+            "calculate": "indexof(datum.cbsa_title, '-') > 0 ? split(datum.cbsa_title, '-')[0] + slice(datum.cbsa_title, -4) : datum.cbsa_title",
             "as": "metro"
           }
         ],
-        "mark": {
-          "type": "line",
-          "point": true
-        },
-        "encoding": {
-          "x": {
-            "field": "year_number",
-            "type": "quantitative",
-            "title": null,
-            "axis": {
-              "format": "d",
-              "tickCount": 6
-            }
-          },
-          "y": {
-            "field": "value_usd",
-            "type": "quantitative",
-            "title": "US dollars per quarter-acre lot (not inflation-adjusted)",
-            "axis": {
-              "format": "$~s"
-            }
-          },
-          "color": {
-            "field": "metro",
-            "type": "nominal",
-            "title": null,
-            "legend": {
-              "orient": "top-left"
-            }
-          },
-          "tooltip": [
-            {
-              "field": "cbsa_title",
-              "type": "nominal"
-            },
-            {
-              "field": "year_number",
-              "type": "quantitative",
-              "format": "d"
-            },
-            {
-              "field": "value_usd",
-              "type": "quantitative",
-              "format": ",.0f"
-            }
-          ]
-        },
         "width": "container",
         "height": 320,
-        "config": {
-          "view": {
-            "stroke": null
+        "padding": {
+          "right": 20
+        },
+        "layer": [
+          {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "metro",
+                "type": "nominal",
+                "sort": {
+                  "field": "land_value",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "title": null
+              },
+              "x": {
+                "field": "land_value",
+                "type": "quantitative",
+                "title": "Estimated value of a standardized quarter-acre lot, 2022 (US dollars; dashed line = US figure, $216,000)",
+                "axis": {
+                  "format": "$,.0f"
+                }
+              },
+              "color": {
+                "value": "#2563eb"
+              }
+            }
           },
-          "axis": {
-            "labelFontSize": 12,
-            "titleFontSize": 12,
-            "labelColor": "#555555",
-            "titleColor": "#555555",
-            "gridColor": "#e5e5e5",
-            "domainColor": "#999999"
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "y": {
+                "field": "metro",
+                "type": "nominal",
+                "sort": {
+                  "field": "land_value",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "land_value",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "land_value",
+                "type": "quantitative",
+                "format": "$,.0f"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "v": 216000
+                }
+              ]
+            },
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#b91c1c"
+            },
+            "encoding": {
+              "x": {
+                "field": "v",
+                "type": "quantitative"
+              }
+            }
           }
-        }
+        ]
       }
     }
   ]
