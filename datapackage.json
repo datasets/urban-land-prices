@@ -225,7 +225,7 @@
               "x": {
                 "field": "land_value",
                 "type": "quantitative",
-                "title": "Estimated value of a standardized quarter-acre lot, 2022 (US dollars; dashed line = US figure, $216,000)",
+                "title": "US dollars",
                 "axis": {
                   "format": "$,.0f"
                 }
@@ -286,7 +286,8 @@
             }
           }
         ]
-      }
+      },
+      "description": "Estimated value of a standard quarter-acre lot under a single-family home, ten most expensive metro areas, 2022. Dashed line: the US figure, $216,000. Experimental estimates by the Federal Housing Finance Agency."
     }
   ]
 }
