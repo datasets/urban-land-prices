@@ -16,7 +16,7 @@ San Jose had the most valuable land under its homes in 2022: about $1.5 million 
 - `property_value_standardized_usd`: average property value standardized to a 2,000-square-foot house, effective age 15 years, on a quarter-acre lot, in nominal US dollars.
 - `property_value_as_is_usd`: average property value at actual property characteristics, in nominal US dollars.
 
-Missing source cells remain empty CSV cells. The source code column includes both CBSA identifiers and numeric state codes for the 23 Non-CBSA groups. Codes are padded to five characters in the CSV; `00001`, for example, identifies the source’s Non-CBSA Alabama group, not a CBSA. These groups do not imply complete coverage of every non-CBSA county. Each represented geography has all 11 years; missing geographies are not filled. The chart compares three selected CBSAs and is illustrative, not a ranking.
+Missing source cells remain empty CSV cells. The source code column includes both CBSA identifiers and numeric state codes for the 23 Non-CBSA groups. Codes are padded to five characters in the CSV; `00001`, for example, identifies the source’s Non-CBSA Alabama group, not a CBSA. These groups do not imply complete coverage of every non-CBSA county. Each represented geography has all 11 years; missing geographies are not filled. The chart shows the ten metropolitan and micropolitan areas with the highest standardized lot values in 2022, among those covered.
 
 ## Source and licence
 
